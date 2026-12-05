@@ -2,7 +2,7 @@
 window.CAMPAIGN_CONFIG = {
   raised: 0,
   goal: 2500,
-  whatsapp: "0989673214",
+  whatsapp: "593989673214",
   guayaquilBank: "Banco Guayaquil",
   guayaquilAccountType: "Cuenta de Ahorros",
   guayaquilAccount: "0059492131",
