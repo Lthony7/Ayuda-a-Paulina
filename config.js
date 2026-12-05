@@ -1,7 +1,7 @@
 // Datos bancarios confirmados para la campaña de Paulina. No publicar cédula ni correo.
 window.CAMPAIGN_CONFIG = {
   raised: 0,
-  goal: 2500,
+  goal: 25000.00,
   whatsapp: "593989673214",
   guayaquilBank: "Banco Guayaquil",
   guayaquilAccountType: "Cuenta de Ahorros",
