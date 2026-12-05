@@ -6,10 +6,10 @@ window.CAMPAIGN_CONFIG = {
   guayaquilBank: "Banco Guayaquil",
   guayaquilAccountType: "Cuenta de Ahorros",
   guayaquilAccount: "0059492131",
-  guayaquilHolder: "Guzh Ay Guapacasa Michael David",
+  guayaquilHolder: "Guzhñay Ay Guapacasa Michael David",
   guayaquilSwift: "GUAYECEG",
   pichinchaBank: "Banco Pichincha",
   pichinchaAccountType: "Cuenta de Ahorros",
   pichinchaAccount: "2200706262",
-  pichinchaHolder: "Guzh Ay Guapacasa Michael David"
+  pichinchaHolder: "Guzhñay Ay Guapacasa Michael David"
 };
