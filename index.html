@@ -218,13 +218,15 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
   <div class="donation-grid">
    <div class="donation-card">
     <h3>Transferencia bancaria</h3><p>Realiza tu aporte con estos datos bancarios confirmados por la familia. Puedes copiar cada dato.</p>
-    <div class="bank-row"><div><small>Banco</small><strong id="banco">Por confirmar</strong></div><button class="copy-btn" data-copy="banco" disabled>Copiar</button></div>
-    <div class="bank-row"><div><small>Tipo de cuenta</small><strong id="tipoCuenta">Por confirmar</strong></div><button class="copy-btn" data-copy="tipoCuenta" disabled>Copiar</button></div>
-    <div class="bank-row"><div><small>Número de cuenta</small><strong id="cuenta">Por confirmar</strong></div><button class="copy-btn" data-copy="cuenta" disabled>Copiar</button></div>
-    <div class="bank-row"><div><small>Titular</small><strong id="titular">Por confirmar</strong></div><button class="copy-btn" data-copy="titular" disabled>Copiar</button></div>
-    <div class="bank-row"><div><small>Cédula</small><strong id="cedula">Por confirmar</strong></div><button class="copy-btn" data-copy="cedula" disabled>Copiar</button></div>
-    <div class="bank-row"><div><small>Correo</small><strong id="correo">Por confirmar</strong></div><button class="copy-btn" data-copy="correo" disabled>Copiar</button></div>
-    <div class="bank-row"><div><small>Código SWIFT</small><strong id="swift">Por confirmar</strong></div><button class="copy-btn" data-copy="swift" disabled>Copiar</button></div>
+    <h4 style="margin:18px 0 6px;color:var(--wine)">Banco Guayaquil</h4>
+    <div class="bank-row"><div><small>Tipo de cuenta</small><strong id="tipoCuentaGuayaquil">Por confirmar</strong></div><button class="copy-btn" data-copy="tipoCuentaGuayaquil" disabled>Copiar</button></div>
+    <div class="bank-row"><div><small>Número de cuenta</small><strong id="cuentaGuayaquil">Por confirmar</strong></div><button class="copy-btn" data-copy="cuentaGuayaquil" disabled>Copiar</button></div>
+    <div class="bank-row"><div><small>Beneficiario</small><strong id="titularGuayaquil">Por confirmar</strong></div><button class="copy-btn" data-copy="titularGuayaquil" disabled>Copiar</button></div>
+    <div class="bank-row"><div><small>Código SWIFT</small><strong id="swiftGuayaquil">Por confirmar</strong></div><button class="copy-btn" data-copy="swiftGuayaquil" disabled>Copiar</button></div>
+    <h4 style="margin:24px 0 6px;color:var(--wine)">Banco Pichincha</h4>
+    <div class="bank-row"><div><small>Tipo de cuenta</small><strong id="tipoCuentaPichincha">Por confirmar</strong></div><button class="copy-btn" data-copy="tipoCuentaPichincha" disabled>Copiar</button></div>
+    <div class="bank-row"><div><small>Número de cuenta</small><strong id="cuentaPichincha">Por confirmar</strong></div><button class="copy-btn" data-copy="cuentaPichincha" disabled>Copiar</button></div>
+    <div class="bank-row"><div><small>Beneficiario</small><strong id="titularPichincha">Por confirmar</strong></div><button class="copy-btn" data-copy="titularPichincha" disabled>Copiar</button></div>
     <p class="hint">Antes de confirmar tu transferencia, verifica que el nombre del titular coincida con el destinatario. Si realizas un aporte, conserva el comprobante.</p>
    </div>
    <div class="donation-card">
@@ -265,7 +267,7 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
  const $=id=>document.getElementById(id);
  const fmt=n=>"$"+Number(n||0).toLocaleString("es-EC");
  const toast=message=>{const node=$("toast");node.textContent=message;node.classList.add("on");window.clearTimeout(toast.timer);toast.timer=window.setTimeout(()=>node.classList.remove("on"),2200)};
- const values={banco:CONFIG.bank,tipoCuenta:CONFIG.accountType,cuenta:CONFIG.account,titular:CONFIG.accountHolder,cedula:CONFIG.idNumber,correo:CONFIG.email,swift:CONFIG.swift};
+ const values={tipoCuentaGuayaquil:CONFIG.guayaquilAccountType,cuentaGuayaquil:CONFIG.guayaquilAccount,titularGuayaquil:CONFIG.guayaquilHolder,swiftGuayaquil:CONFIG.guayaquilSwift,tipoCuentaPichincha:CONFIG.pichinchaAccountType,cuentaPichincha:CONFIG.pichinchaAccount,titularPichincha:CONFIG.pichinchaHolder};
  Object.entries(values).forEach(([id,value])=>{const node=$(id);const clean=String(value||"").trim();node.textContent=clean||"Por confirmar";const button=document.querySelector('[data-copy="'+id+'"]');button.disabled=!clean;});
  const goal=Number(CONFIG.goal)||2500,raised=Math.max(0,Number(CONFIG.raised)||0);
  const pct=goal>0?Math.min(100,Math.round(raised/goal*100)):0;
