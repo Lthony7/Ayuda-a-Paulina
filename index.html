@@ -176,27 +176,28 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
 }
 
 
-/* Impacto de la campaña: contadores en dos columnas */
-.visits-section{width:100%;max-width:none;margin:0;padding:clamp(38px,6vw,64px) 18px;text-align:center;background:#080808;color:#fff}
-.visits-card{width:min(1120px,100%);margin:0 auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-.visits-card h2{font-size:clamp(1.8rem,4vw,2.8rem);color:#fff;margin:0 0 12px;letter-spacing:-.02em}
-.visits-card>p{margin:0 auto;color:#bdbdbd;font-size:clamp(.88rem,1.8vw,1.08rem);max-width:720px}
+/* Contadores de impacto con el fondo claro de la campaña */
+.visits-section{width:100%;max-width:none;margin:0;padding:clamp(38px,6vw,64px) 18px;text-align:center;background:var(--bg);color:var(--ink)}
+.visits-card{width:min(1120px,100%);margin:0 auto;padding:clamp(24px,4vw,36px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,#fff 0%,#fffafb 100%);box-shadow:var(--shadow)}
+.visits-card h2{font-size:clamp(1.8rem,4vw,2.8rem);color:var(--wine-dark);margin:0 0 12px;letter-spacing:-.02em}
+.visits-card>p{margin:0 auto;color:var(--muted);font-size:clamp(.88rem,1.8vw,1.08rem);max-width:720px}
 .visits-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,26px);margin-top:clamp(25px,4vw,42px)}
-.visit-metric{position:relative;overflow:hidden;min-width:0;min-height:clamp(190px,24vw,290px);padding:clamp(17px,3.5vw,38px);border:0;border-radius:clamp(20px,3vw,34px);background:#242424;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(12px,2vw,20px);box-shadow:none;text-align:left}
-.visit-metric:before{content:none}
-.visit-icon{width:clamp(38px,5vw,58px);height:clamp(38px,5vw,58px);display:grid;place-items:center;background:transparent;color:#f28a35;margin:0}
-.visit-metric:nth-child(2) .visit-icon{color:#24bd67}
+.visit-metric{position:relative;overflow:hidden;min-width:0;min-height:clamp(190px,24vw,290px);padding:clamp(17px,3.5vw,38px);border:1px solid #efd9e1;border-radius:clamp(20px,3vw,34px);background:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(12px,2vw,20px);box-shadow:0 9px 24px rgba(91,43,64,.07);text-align:left}
+.visit-metric:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#d9ad70,var(--wine),#d9ad70)}
+.visit-icon{width:clamp(38px,5vw,58px);height:clamp(38px,5vw,58px);display:grid;place-items:center;background:transparent;color:#e98535;margin:0}
+.visit-metric:nth-child(2) .visit-icon{color:#24a85d}
 .visit-icon svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.visit-metric>strong{order:3;color:#bdbdbd;font-size:clamp(.78rem,2vw,1.2rem);font-weight:500;letter-spacing:0;text-transform:none;line-height:1.3}
-.visits-widget{order:2;min-height:0;display:flex;justify-content:flex-start;align-items:center;margin:0;color:#fff;font-size:clamp(2.5rem,7vw,5rem);font-weight:800;line-height:1.05}
-.visits-widget .counterapi{color:#fff;font-size:inherit;font-weight:800}
+.visit-metric>strong{order:3;color:var(--muted);font-size:clamp(.78rem,2vw,1.2rem);font-weight:600;letter-spacing:0;text-transform:none;line-height:1.3}
+.visits-widget{order:2;min-height:0;display:flex;justify-content:flex-start;align-items:center;margin:0;color:var(--wine-dark);font-size:clamp(2.5rem,7vw,5rem);font-weight:800;line-height:1.05}
+.visits-widget .counterapi{color:var(--wine-dark);font-size:inherit;font-weight:800}
 .visit-metric>small{display:none}
-.visits-note{display:block;max-width:900px;margin:clamp(22px,4vw,38px) auto 0;color:#aaa;font-size:clamp(.78rem,1.7vw,.98rem);line-height:1.5}
+.visits-note{display:block;max-width:900px;margin:clamp(22px,4vw,38px) auto 0;color:var(--muted);font-size:clamp(.78rem,1.7vw,.98rem);line-height:1.5}
 @media(max-width:560px){
  .visits-section{padding:34px 14px}
+ .visits-card{padding:22px 15px}
  .visits-card h2{font-size:clamp(1.45rem,6vw,1.9rem)}
  .visits-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
- .visit-metric{min-height:clamp(145px,43vw,190px);padding:14px 12px;border-radius:20px;gap:10px}
+ .visit-metric{min-height:clamp(145px,43vw,190px);padding:14px 12px;border-radius:20px}
  .visit-icon{width:36px;height:36px}
  .visits-widget{font-size:clamp(2rem,9vw,3.1rem);min-height:0}
  .visit-metric>strong{font-size:clamp(.72rem,3.2vw,.9rem)}
