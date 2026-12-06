@@ -11,5 +11,9 @@ window.CAMPAIGN_CONFIG = {
   pichinchaBank: "Banco Pichincha",
   pichinchaAccountType: "Cuenta de Ahorros",
   pichinchaAccount: "2200706262",
-  pichinchaHolder: "Guzhñay Guapacasa Michael David"
+  pichinchaHolder: "Guzhñay Guapacasa Michael David",
+  produbancoBank: "Produbanco",
+  produbancoAccountType: "Cuenta de Ahorros",
+  produbancoAccount: "12017232223",
+  produbancoHolder: "Guzhñay Guapacasa Michael David"
 };
