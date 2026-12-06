@@ -181,8 +181,14 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
 .visits-card{width:min(520px,100%);margin:0 auto;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:white;box-shadow:0 10px 30px rgba(91,43,64,.07)}
 .visits-card h2{font-size:clamp(1.35rem,3vw,1.8rem);color:var(--wine-dark);margin:0 0 7px}
 .visits-card p{margin:0;color:var(--muted);font-size:.9rem}
-.visits-widget{min-height:48px;display:flex;justify-content:center;align-items:center;margin-top:12px;color:var(--wine);font-weight:800}
-.visits-note{display:block;margin-top:8px;color:var(--muted);font-size:.75rem}
+.visits-metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.visit-metric{padding:18px 12px;border:1px solid var(--line);border-radius:17px;background:var(--rose-pale);display:flex;flex-direction:column;align-items:center;gap:4px}
+.visit-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:white;color:var(--wine);font-size:1.25rem}
+.visit-metric>strong{color:var(--wine-dark);font-size:.95rem}
+.visits-widget{min-height:48px;display:flex;justify-content:center;align-items:center;margin-top:5px;color:var(--wine);font-weight:800}
+.visit-metric>small{color:var(--muted);font-size:.75rem;line-height:1.4}
+.visits-note{display:block;margin-top:14px;color:var(--muted);font-size:.75rem}
+@media(max-width:430px){.visits-metrics{grid-template-columns:1fr;gap:10px}.visit-metric{padding:15px 12px}}
 
 </style>
 </head>
@@ -267,8 +273,11 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
  <div class="visits-card">
   <h2 id="visits-title">Personas que han visitado esta página</h2>
   <p>Gracias por tomarte un momento para conocer la historia de Paulina y compartir esperanza.</p>
-  <div class="visits-widget"><div class="counterapi" aria-label="Contador público de visitas">Cargando visitas…</div></div>
-  <small class="visits-note">Contador de visitas totales; puede incluir varias visitas de una misma persona.</small>
+  <div class="visits-metrics">
+   <div class="visit-metric"><span class="visit-icon" aria-hidden="true">↗</span><strong>Visitas totales</strong><div class="visits-widget"><div class="counterapi" key="campana-paulina" action="view" aria-label="Contador de visitas totales">Cargando…</div></div><small>Cuenta cada visita registrada.</small></div>
+   <div class="visit-metric"><span class="visit-icon" aria-hidden="true">♡</span><strong>Visitantes únicos</strong><div class="visits-widget"><div class="counterapi" key="campana-paulina" action="view" unique="true" aria-label="Contador de visitantes únicos">Cargando…</div></div><small>Estimación de visitantes distintos, sin repetir el mismo identificador anónimo.</small></div>
+  </div>
+  <small class="visits-note">Los datos son anónimos y aproximados. Una persona podría contarse otra vez si cambia de dispositivo o navegador, borra sus datos o utiliza otro perfil.</small>
  </div>
 </section>
 
