@@ -257,6 +257,10 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
     <div class="bank-row"><div><small>Tipo de cuenta</small><strong id="tipoCuentaPichincha">Por confirmar</strong></div><button class="copy-btn" data-copy="tipoCuentaPichincha" disabled>Copiar</button></div>
     <div class="bank-row"><div><small>Número de cuenta</small><strong id="cuentaPichincha">Por confirmar</strong></div><button class="copy-btn" data-copy="cuentaPichincha" disabled>Copiar</button></div>
     <div class="bank-row"><div><small>Beneficiario</small><strong id="titularPichincha">Por confirmar</strong></div><button class="copy-btn" data-copy="titularPichincha" disabled>Copiar</button></div>
+    <h4 style="margin:24px 0 6px;color:var(--wine)">Banco Produbanco</h4>
+    <div class="bank-row"><div><small>Tipo de cuenta</small><strong id="tipoCuentaProdubanco">Por confirmar</strong></div><button class="copy-btn" data-copy="tipoCuentaProdubanco" disabled>Copiar</button></div>
+    <div class="bank-row"><div><small>Número de cuenta</small><strong id="cuentaProdubanco">Por confirmar</strong></div><button class="copy-btn" data-copy="cuentaProdubanco" disabled>Copiar</button></div>
+    <div class="bank-row"><div><small>Beneficiario</small><strong id="titularProdubanco">Por confirmar</strong></div><button class="copy-btn" data-copy="titularProdubanco" disabled>Copiar</button></div>
     <p class="hint">Antes de confirmar tu transferencia, verifica que el nombre del titular coincida con el destinatario. Si realizas un aporte, conserva el comprobante.</p>
    </div>
   </div>
@@ -306,7 +310,7 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
  const $=id=>document.getElementById(id);
  const fmt=n=>"$"+Number(n||0).toLocaleString("es-EC");
  const toast=message=>{const node=$("toast");node.textContent=message;node.classList.add("on");window.clearTimeout(toast.timer);toast.timer=window.setTimeout(()=>node.classList.remove("on"),2200)};
- const values={tipoCuentaGuayaquil:CONFIG.guayaquilAccountType,cuentaGuayaquil:CONFIG.guayaquilAccount,titularGuayaquil:CONFIG.guayaquilHolder,swiftGuayaquil:CONFIG.guayaquilSwift,tipoCuentaPichincha:CONFIG.pichinchaAccountType,cuentaPichincha:CONFIG.pichinchaAccount,titularPichincha:CONFIG.pichinchaHolder};
+ const values={tipoCuentaGuayaquil:CONFIG.guayaquilAccountType,cuentaGuayaquil:CONFIG.guayaquilAccount,titularGuayaquil:CONFIG.guayaquilHolder,swiftGuayaquil:CONFIG.guayaquilSwift,tipoCuentaPichincha:CONFIG.pichinchaAccountType,cuentaPichincha:CONFIG.pichinchaAccount,titularPichincha:CONFIG.pichinchaHolder,tipoCuentaProdubanco:CONFIG.produbancoAccountType,cuentaProdubanco:CONFIG.produbancoAccount,titularProdubanco:CONFIG.produbancoHolder};
  Object.entries(values).forEach(([id,value])=>{const node=$(id);const clean=String(value||"").trim();node.textContent=clean||"Por confirmar";const button=document.querySelector('[data-copy="'+id+'"]');button.disabled=!clean;});
  const goal=Number(CONFIG.goal)||2500,raised=Math.max(0,Number(CONFIG.raised)||0);
  const pct=goal>0?Math.min(100,Math.round(raised/goal*100)):0;
