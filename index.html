@@ -175,6 +175,15 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
   h1{font-size:clamp(2.25rem,11vw,2.65rem)}
 }
 
+
+/* Contador público de visitas */
+.visits-section{padding:10px 0 34px;text-align:center}
+.visits-card{width:min(520px,100%);margin:0 auto;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:white;box-shadow:0 10px 30px rgba(91,43,64,.07)}
+.visits-card h2{font-size:clamp(1.35rem,3vw,1.8rem);color:var(--wine-dark);margin:0 0 7px}
+.visits-card p{margin:0;color:var(--muted);font-size:.9rem}
+.visits-widget{min-height:48px;display:flex;justify-content:center;align-items:center;margin-top:12px;color:var(--wine);font-weight:800}
+.visits-note{display:block;margin-top:8px;color:var(--muted);font-size:.75rem}
+
 </style>
 </head>
 <body>
@@ -253,6 +262,16 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
  </div>
  <p id="contact-note" style="font-size:.82rem;margin-top:12px">El contacto directo de la familia se habilitará cuando se confirme el número de WhatsApp.</p>
 </section>
+
+<section class="visits-section wrap" aria-labelledby="visits-title">
+ <div class="visits-card">
+  <h2 id="visits-title">Personas que han visitado esta página</h2>
+  <p>Gracias por tomarte un momento para conocer la historia de Paulina y compartir esperanza.</p>
+  <div class="visits-widget"><div class="counterapi" aria-label="Contador público de visitas">Cargando visitas…</div></div>
+  <small class="visits-note">Contador de visitas totales; puede incluir varias visitas de una misma persona.</small>
+ </div>
+</section>
+
 </main>
 <footer class="wrap">Con amor y esperanza, gracias por estar junto a Paulina. ♡</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -280,5 +299,9 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
  if(phone){$("contact").href="https://wa.me/"+phone+"?text="+encodeURIComponent("Hola, quiero ayudar a Paulina.");$("contact").hidden=false;$("contact-note").hidden=true;}
 })();
 </script>
+
+<!-- Contador público de visitas de la campaña -->
+<script async src="https://counterapi.com/c.js?ns=ayuda-a-paulina-campana"></script>
+
 </body>
 </html>
