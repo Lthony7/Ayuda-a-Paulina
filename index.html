@@ -177,18 +177,20 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
 
 
 /* Contador público de visitas */
-.visits-section{padding:10px 0 34px;text-align:center}
-.visits-card{width:min(520px,100%);margin:0 auto;padding:22px 24px;border:1px solid var(--line);border-radius:22px;background:white;box-shadow:0 10px 30px rgba(91,43,64,.07)}
-.visits-card h2{font-size:clamp(1.35rem,3vw,1.8rem);color:var(--wine-dark);margin:0 0 7px}
-.visits-card p{margin:0;color:var(--muted);font-size:.9rem}
-.visits-metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
-.visit-metric{padding:18px 12px;border:1px solid var(--line);border-radius:17px;background:var(--rose-pale);display:flex;flex-direction:column;align-items:center;gap:4px}
-.visit-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:white;color:var(--wine);font-size:1.25rem}
-.visit-metric>strong{color:var(--wine-dark);font-size:.95rem}
-.visits-widget{min-height:48px;display:flex;justify-content:center;align-items:center;margin-top:5px;color:var(--wine);font-weight:800}
-.visit-metric>small{color:var(--muted);font-size:.75rem;line-height:1.4}
-.visits-note{display:block;margin-top:14px;color:var(--muted);font-size:.75rem}
-@media(max-width:430px){.visits-metrics{grid-template-columns:1fr;gap:10px}.visit-metric{padding:15px 12px}}
+.visits-section{padding:12px 0 42px;text-align:center}
+.visits-card{width:min(760px,100%);margin:0 auto;padding:clamp(24px,4vw,36px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,#fff 0%,#fffafb 100%);box-shadow:var(--shadow)}
+.visits-card h2{font-size:clamp(1.55rem,3.4vw,2rem);color:var(--wine-dark);margin:0 0 9px}
+.visits-card>p{margin:0;color:var(--muted);font-size:.94rem}
+.visits-metrics{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px}
+.visit-metric{position:relative;overflow:hidden;min-height:190px;padding:23px 16px 20px;border:1px solid #efd9e1;border-radius:21px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;box-shadow:0 9px 24px rgba(91,43,64,.07)}
+.visit-metric:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#d9ad70,var(--wine),#d9ad70)}
+.visit-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--rose-pale);color:var(--wine);font-size:1.55rem;margin-bottom:3px}
+.visit-metric>strong{color:var(--muted);font-size:.9rem;letter-spacing:.035em;text-transform:uppercase}
+.visits-widget{min-height:54px;display:flex;justify-content:center;align-items:center;margin-top:0;color:var(--wine-dark);font-size:clamp(1.8rem,4vw,2.45rem);font-weight:800;line-height:1.1}
+.visits-widget .counterapi{color:var(--wine-dark);font-size:inherit;font-weight:800}
+.visit-metric>small{max-width:230px;color:var(--muted);font-size:.76rem;line-height:1.45}
+.visits-note{display:block;max-width:570px;margin:18px auto 0;color:var(--muted);font-size:.76rem;line-height:1.5}
+@media(max-width:560px){.visits-metrics{grid-template-columns:1fr;gap:13px}.visit-metric{min-height:165px;padding:20px 14px}.visits-card{padding:24px 17px}}
 
 </style>
 </head>
