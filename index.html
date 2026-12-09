@@ -297,8 +297,8 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
   <h2 id="visits-title">Personas que han visitado esta página</h2>
   <p>Gracias por tomarte un momento para conocer la historia de Paulina y compartir esperanza.</p>
   <div class="visits-metrics">
-   <div class="visit-metric"><span class="visit-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 24s7-14 20-14 20 14 20 14-7 14-20 14S4 24 4 24Z"/><circle cx="24" cy="24" r="7"/></svg></span><strong>Visitas totales</strong><div class="visits-widget"><span id="total-visits-value" class="counter-value" aria-live="polite">Cargando…</span></div><small>Cuenta cada visita registrada.</small></div>
-   <div class="visit-metric"><span class="visit-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="17" cy="14" r="7"/><path d="M3 39c0-8 6-13 14-13s14 5 14 13M31 8a7 7 0 0 1 0 13M34 27c6 1 10 5 11 11"/></svg></span><strong>Visitantes únicos</strong><div class="visits-widget"><span id="unique-visitors-value" class="counter-value" aria-live="polite">Cargando…</span></div><small>Estimación de visitantes distintos, sin repetir el mismo identificador anónimo.</small></div>
+   <div class="visit-metric"><span class="visit-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 24s7-14 20-14 20 14 20 14-7 14-20 14S4 24 4 24Z"/><circle cx="24" cy="24" r="7"/></svg></span><strong>Visitas totales</strong><div class="visits-widget"><div class="counterapi counter-value" ns="ayuda-a-paulina-campana" action="view" key="campana-paulina" noIcon="true" noCss="true" aria-live="polite">Cargando…</div></div><small>Cuenta cada visita registrada.</small></div>
+   <div class="visit-metric"><span class="visit-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="17" cy="14" r="7"/><path d="M3 39c0-8 6-13 14-13s14 5 14 13M31 8a7 7 0 0 1 0 13M34 27c6 1 10 5 11 11"/></svg></span><strong>Visitantes únicos</strong><div class="visits-widget"><div class="counterapi counter-value" ns="ayuda-a-paulina-campana" action="view" key="campana-paulina" unique="true" noIcon="true" noCss="true" aria-live="polite">Cargando…</div></div><small>Estimación de visitantes distintos, sin repetir el mismo identificador anónimo.</small></div>
   </div>
   
  </div>
@@ -335,52 +335,7 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
 </script>
 
 
-<script>
-// Contadores públicos: misma namespace y clave para conservar el historial existente.
- // Se usa JSONP documentado por CounterAPI para evitar depender del inicializador c.js.
- (() => {
-   const namespace = "ayuda-a-paulina-campana";
-   const counterKey = "campana-paulina";
-   const loadCounter = (elementId, callbackName, unique = false) => {
-     const output = document.getElementById(elementId);
-     if (!output) return;
-     let finished = false;
-     const script = document.createElement("script");
-     const cleanup = () => {
-       if (script.parentNode) script.parentNode.removeChild(script);
-       try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
-     };
-     const fail = () => {
-       if (finished) return;
-       finished = true;
-       output.textContent = "No disponible";
-       output.title = "No se pudo conectar con el servicio de visitas. Intenta más tarde.";
-       cleanup();
-     };
-     const timeout = window.setTimeout(fail, 12000);
-     window[callbackName] = response => {
-       if (finished) return;
-       finished = true;
-       window.clearTimeout(timeout);
-       const value = response && (response.value ?? response.count);
-       if (typeof value === "number" || (typeof value === "string" && value.trim() !== "" && Number.isFinite(Number(value)))) {
-         output.textContent = Number(value).toLocaleString("es-EC");
-         output.removeAttribute("title");
-       } else {
-         output.textContent = "No disponible";
-         output.title = "El servicio respondió sin un valor de contador válido.";
-       }
-       cleanup();
-     };
-     const params = new URLSearchParams({ callback: callbackName });
-     if (unique) params.set("unique", "true");
-     script.onerror = fail;
-     script.src = "https://counterapi.com/api/" + encodeURIComponent(namespace) + "/view/" + encodeURIComponent(counterKey) + "?" + params.toString();
-     document.head.appendChild(script);
-   };
-   loadCounter("total-visits-value", "paulinaTotalVisits");
-   loadCounter("unique-visitors-value", "paulinaUniqueVisitors", true);
- })();
-</script>
+<script async src="https://counterapi.com/c.js?ns=ayuda-a-paulina-campana"></script>
+
 </body>
 </html>
