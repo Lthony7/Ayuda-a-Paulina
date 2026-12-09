@@ -70,7 +70,7 @@ h1 em{font-style:normal;color:var(--wine)}
 .story p:last-child{margin-bottom:0}
 .story strong{color:var(--wine)}
 .donation-section{background:#f8edf1;padding:76px 0}
-.donation-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.donation-grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:stretch}
 .donation-card{padding:clamp(22px,3vw,34px);border-radius:var(--radius);background:white;border:1px solid var(--line);box-shadow:0 12px 35px rgba(91,43,64,.07)}
 .donation-card h3{font-size:1.65rem;margin:0 0 8px}
 .donation-card>p{margin:0 0 20px;color:var(--muted);font-size:.95rem}
@@ -193,6 +193,7 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
 .visit-metric>strong{order:3;color:var(--muted);font-size:clamp(.78rem,2vw,1.2rem);font-weight:600;letter-spacing:0;text-transform:none;line-height:1.3}
 .visits-widget{order:2;min-height:0;display:flex;justify-content:flex-start;align-items:center;margin:0;color:var(--wine-dark);font-size:clamp(2.5rem,7vw,5rem);font-weight:800;line-height:1.05}
 .visits-widget .counterapi{color:var(--wine-dark);font-size:inherit;font-weight:800}
+.counter-value{color:var(--wine-dark);font-size:inherit;font-weight:800;font-variant-numeric:tabular-nums}
 .visit-metric>small{display:none}
 .visits-note{display:block;max-width:900px;margin:clamp(22px,4vw,38px) auto 0;color:var(--muted);font-size:clamp(.78rem,1.7vw,.98rem);line-height:1.5}
 @media(max-width:560px){
@@ -217,7 +218,7 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
 <section class="hero wrap" aria-labelledby="main-title">
  <div class="hero-copy">
   <span class="eyebrow">Una campaña hecha con amor</span>
-  <h1>Hoy podemos ser parte de la <em>esperanza</em> de Paulina.</h1>
+  <h1 id="main-title">Hoy podemos ser parte de la <em>esperanza</em> de Paulina.</h1>
   <p class="lead">Hay momentos en los que una mano amiga puede cambiarlo todo. Acompañemos a Paulina y a su familia con solidaridad, cariño y esperanza.</p>
   <div class="actions"><a class="btn btn-primary" href="#donar">♡ Quiero ayudar a Paulina</a><a class="btn btn-light" href="#historia">Conoce su historia</a></div>
  </div>
@@ -296,8 +297,8 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
   <h2 id="visits-title">Personas que han visitado esta página</h2>
   <p>Gracias por tomarte un momento para conocer la historia de Paulina y compartir esperanza.</p>
   <div class="visits-metrics">
-   <div class="visit-metric"><span class="visit-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 24s7-14 20-14 20 14 20 14-7 14-20 14S4 24 4 24Z"/><circle cx="24" cy="24" r="7"/></svg></span><strong>Visitas totales</strong><div class="visits-widget"><div class="counterapi" key="campana-paulina" action="view" bg="transparent" noIcon="true" noCss="true" aria-label="Contador de visitas totales">Cargando…</div></div><small>Cuenta cada visita registrada.</small></div>
-   <div class="visit-metric"><span class="visit-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="17" cy="14" r="7"/><path d="M3 39c0-8 6-13 14-13s14 5 14 13M31 8a7 7 0 0 1 0 13M34 27c6 1 10 5 11 11"/></svg></span><strong>Visitantes únicos</strong><div class="visits-widget"><div class="counterapi" key="campana-paulina" action="view" unique="true" bg="transparent" noIcon="true" noCss="true" aria-label="Contador de visitantes únicos">Cargando…</div></div><small>Estimación de visitantes distintos, sin repetir el mismo identificador anónimo.</small></div>
+   <div class="visit-metric"><span class="visit-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M4 24s7-14 20-14 20 14 20 14-7 14-20 14S4 24 4 24Z"/><circle cx="24" cy="24" r="7"/></svg></span><strong>Visitas totales</strong><div class="visits-widget"><span id="total-visits-value" class="counter-value" aria-live="polite">Cargando…</span></div><small>Cuenta cada visita registrada.</small></div>
+   <div class="visit-metric"><span class="visit-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="17" cy="14" r="7"/><path d="M3 39c0-8 6-13 14-13s14 5 14 13M31 8a7 7 0 0 1 0 13M34 27c6 1 10 5 11 11"/></svg></span><strong>Visitantes únicos</strong><div class="visits-widget"><span id="unique-visitors-value" class="counter-value" aria-live="polite">Cargando…</span></div><small>Estimación de visitantes distintos, sin repetir el mismo identificador anónimo.</small></div>
   </div>
   
  </div>
@@ -317,7 +318,7 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
  const toast=message=>{const node=$("toast");node.textContent=message;node.classList.add("on");window.clearTimeout(toast.timer);toast.timer=window.setTimeout(()=>node.classList.remove("on"),2200)};
  const values={tipoCuentaGuayaquil:CONFIG.guayaquilAccountType,cuentaGuayaquil:CONFIG.guayaquilAccount,titularGuayaquil:CONFIG.guayaquilHolder,swiftGuayaquil:CONFIG.guayaquilSwift,tipoCuentaPichincha:CONFIG.pichinchaAccountType,cuentaPichincha:CONFIG.pichinchaAccount,titularPichincha:CONFIG.pichinchaHolder,tipoCuentaProdubanco:CONFIG.produbancoAccountType,cuentaProdubanco:CONFIG.produbancoAccount,titularProdubanco:CONFIG.produbancoHolder};
  Object.entries(values).forEach(([id,value])=>{const node=$(id);const clean=String(value||"").trim();node.textContent=clean||"Por confirmar";const button=document.querySelector('[data-copy="'+id+'"]');button.disabled=!clean;});
- const goal=Number(CONFIG.goal)||2500,raised=Math.max(0,Number(CONFIG.raised)||0);
+ const goal=Number(CONFIG.goal)||25000,raised=Math.max(0,Number(CONFIG.raised)||0);
  const pct=goal>0?Math.min(100,Math.round(raised/goal*100)):0;
  $("raised").textContent=fmt(raised);$("goal").textContent=fmt(goal);
  $("pb").setAttribute("aria-valuenow",String(pct));$("fill").style.width=pct+"%";
@@ -333,8 +334,52 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
 })();
 </script>
 
-<!-- Contador público de visitas de la campaña -->
-<script async src="https://counterapi.com/c.js?ns=ayuda-a-paulina-campana"></script>
+ // Contadores públicos: misma namespace y clave para conservar el historial existente.
+ // Se usa JSONP documentado por CounterAPI para evitar depender del inicializador c.js.
+ (() => {
+   const namespace = "ayuda-a-paulina-campana";
+   const counterKey = "campana-paulina";
+   const loadCounter = (elementId, callbackName, unique = false) => {
+     const output = document.getElementById(elementId);
+     if (!output) return;
+     let finished = false;
+     const script = document.createElement("script");
+     const cleanup = () => {
+       if (script.parentNode) script.parentNode.removeChild(script);
+       try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+     };
+     const fail = () => {
+       if (finished) return;
+       finished = true;
+       output.textContent = "No disponible";
+       output.title = "No se pudo conectar con el servicio de visitas. Intenta más tarde.";
+       cleanup();
+     };
+     const timeout = window.setTimeout(fail, 12000);
+     window[callbackName] = response => {
+       if (finished) return;
+       finished = true;
+       window.clearTimeout(timeout);
+       const value = response && (response.value ?? response.count);
+       if (typeof value === "number" || (typeof value === "string" && value.trim() !== "" && Number.isFinite(Number(value)))) {
+         output.textContent = Number(value).toLocaleString("es-EC");
+         output.removeAttribute("title");
+       } else {
+         output.textContent = "No disponible";
+         output.title = "El servicio respondió sin un valor de contador válido.";
+       }
+       cleanup();
+     };
+     const params = new URLSearchParams({ callback: callbackName });
+     if (unique) params.set("unique", "true");
+     script.onerror = fail;
+     script.src = "https://counterapi.com/api/" + encodeURIComponent(namespace) + "/view/" + encodeURIComponent(counterKey) + "?" + params.toString();
+     document.head.appendChild(script);
+   };
+   loadCounter("total-visits-value", "paulinaTotalVisits");
+   loadCounter("unique-visitors-value", "paulinaUniqueVisitors", true);
+ })();
+
 
 </body>
 </html>
