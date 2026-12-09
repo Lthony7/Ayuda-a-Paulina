@@ -334,7 +334,9 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
 })();
 </script>
 
- // Contadores públicos: misma namespace y clave para conservar el historial existente.
+
+<script>
+// Contadores públicos: misma namespace y clave para conservar el historial existente.
  // Se usa JSONP documentado por CounterAPI para evitar depender del inicializador c.js.
  (() => {
    const namespace = "ayuda-a-paulina-campana";
@@ -379,7 +381,6 @@ footer{padding:24px 0 36px;text-align:center;color:var(--muted);font-size:.83rem
    loadCounter("total-visits-value", "paulinaTotalVisits");
    loadCounter("unique-visitors-value", "paulinaUniqueVisitors", true);
  })();
-
-
+</script>
 </body>
 </html>
